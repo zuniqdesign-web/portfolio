@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jawad Ullah – Zuniq Studio | AI Agents & Websites</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0a0a0a;
+      color: #e0e0e0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at 30% 40%, #1a1a2e 0%, #0a0a0a 70%);
+      z-index: -2;
+    }
+    .orb {
+      position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.2; z-index: -1;
+    }
+    .orb-1 {
+      width: 500px; height: 500px; background: #7b2ff7;
+      top: -100px; left: -100px;
+      animation: float 20s infinite ease-in-out;
+    }
+    .orb-2 {
+      width: 400px; height: 400px; background: #00d4ff;
+      bottom: -100px; right: -100px;
+      animation: float 25s infinite ease-in-out reverse;
+    }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(40px, -60px) scale(1.05); }
+      66% { transform: translate(-30px, 30px) scale(0.95); }
+    }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 2rem 5%; position: fixed; width: 100%; top: 0; z-index: 100;
+      backdrop-filter: blur(12px); background: rgba(10,10,10,0.6);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.5rem; font-weight: 700; letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #c084fc, #60a5fa);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links a {
+      margin-left: 2rem; text-decoration: none; color: #ccc;
+      font-weight: 500; transition: color 0.3s; font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: #c084fc; }
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      padding: 0 5%; position: relative;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 800;
+      letter-spacing: -2px; margin-bottom: 1.5rem;
+      background: linear-gradient(to right, #e0e0e0, #ffffff, #c084fc);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .typewriter {
+      font-size: 1.5rem; color: #aaa; margin-bottom: 2.5rem;
+      min-height: 2.5rem; border-right: 2px solid #c084fc;
+      padding-right: 8px; display: inline-block;
+    }
+    .btn {
+      padding: 0.9rem 2.2rem; border-radius: 50px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15);
+      color: white; font-weight: 600; text-decoration: none;
+      backdrop-filter: blur(10px); transition: all 0.3s ease;
+      display: inline-block; margin-top: 1rem;
+    }
+    .btn:hover {
+      background: rgba(255,255,255,0.1); border-color: #c084fc;
+      transform: translateY(-2px); box-shadow: 0 10px 25px rgba(192,132,252,0.2);
+    }
+    .section { padding: 5rem 5%; max-width: 1200px; margin: 0 auto; }
+    .section-title {
+      font-size: 2.2rem; font-weight: 700; margin-bottom: 2rem;
+      color: white; position: relative;
+    }
+    .section-title::after {
+      content: ""; display: block; width: 60px; height: 3px;
+      background: #c084fc; margin-top: 0.5rem;
+    }
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .project-card {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px; padding: 2rem; backdrop-filter: blur(10px);
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+    .project-card:hover {
+      transform: translateY(-8px); border-color: rgba(192,132,252,0.4);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    .project-card h3 { font-size: 1.4rem; margin-bottom: 0.8rem; color: white; }
+    .project-card p { color: #aaa; margin-bottom: 1.2rem; }
+    .tag {
+      display: inline-block; padding: 0.2rem 1rem; border-radius: 20px;
+      background: rgba(192,132,252,0.15); color: #c084fc;
+      font-size: 0.8rem; margin-right: 0.4rem; margin-bottom: 0.4rem;
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; max-width: 500px; }
+    .contact-form input, .contact-form textarea {
+      padding: 1rem 1.2rem; background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;
+      color: white; font-size: 1rem; backdrop-filter: blur(5px);
+      transition: border-color 0.3s;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+      outline: none; border-color: #c084fc;
+    }
+    .contact-form button {
+      padding: 0.9rem; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, #7b2ff7, #4f46e5);
+      color: white; font-weight: 600; cursor: pointer; transition: opacity 0.3s;
+    }
+    .contact-form button:hover { opacity: 0.9; }
+    footer {
+      text-align: center; padding: 2rem; color: #555;
+      border-top: 1px solid rgba(255,255,255,0.05); font-size: 0.9rem;
+    }
+    .email-link { color: #c084fc; text-decoration: none; }
+    .fade-in {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero h1 { font-size: 2.5rem; }
+      .logo { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <header>
+    <div class="logo">Jawad Ullah – Zuniq Studio</div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <section class="hero">
+    <h1>I Build AI Agents & Websites<br>That Capture Leads 24/7</h1>
+    <p class="typewriter" id="typewriter"></p>
+    <a href="#projects" class="btn">See live demos</a>
+  </section>
+  <section id="about" class="section fade-in">
+    <h2 class="section-title">About me</h2>
+    <p style="font-size: 1.15rem; color: #ccc; max-width: 750px;">
+      I’m Jawad, founder of Zuniq Studio. I build AI-powered chatbots and modern websites that help small businesses capture leads and answer customers automatically — 24/7. I’ve already deployed AI agents for cleaning companies and local service providers, and I work with software houses to add automation to their client projects. When I’m not coding, you’ll find me walking into offices in Peshawar to show a working demo. I believe in showing value first, talking later.
+    </p>
+  </section>
+  <section id="projects" class="section fade-in">
+    <h2 class="section-title">Real projects, real results</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <h3>Uplift Cleaning AI Agent</h3>
+        <p>A smart chatbot for a UAE cleaning company that reads a daily briefing sheet. Handles pricing, availability, prayer breaks, and lead capture unattended.</p>
+        <span class="tag">Botpress</span><span class="tag">Google Sheets</span><span class="tag">JavaScript</span><span class="tag">Messenger</span>
+      </div>
+      <div class="project-card">
+        <h3>Zuniq Lead Capture Chatbot</h3>
+        <p>Jotform-based AI agent embedded in a demo website. Answers FAQs, collects details, deployable in minutes.</p>
+        <span class="tag">Jotform AI</span><span class="tag">HTML/CSS</span><span class="tag">WhatsApp</span><span class="tag">Bitly</span>
+      </div>
+      <div class="project-card">
+        <h3>Peshawar Software House Demo</h3>
+        <p>Mobile-ready chatbot demo for software houses. Proves the concept in under 2 minutes during an office visit.</p>
+        <span class="tag">Botpress</span><span class="tag">Custom landing</span><span class="tag">Responsive</span>
+      </div>
+      <div class="project-card">
+        <h3>Pest Control Site + AI Agent</h3>
+        <p>One-page site for a local pest control business with embedded AI agent that replies 24/7 and sends leads to the owner’s phone.</p>
+        <span class="tag">HTML/CSS</span><span class="tag">Jotform Embed</span><span class="tag">Google Maps</span>
+      </div>
+    </div>
+  </section>
+  <section id="contact" class="section fade-in">
+    <h2 class="section-title">Let’s work together</h2>
+    <p style="color:#ccc; margin-bottom:1.5rem;">
+      📧 <a href="mailto:zuniq.studio@gmail.com" class="email-link">zuniq.studio@gmail.com</a><br>
+      <span style="font-size:0.9rem; color:#888;">Or drop a message below (form will be wired up soon)</span>
+    </p>
+    <form class="contact-form" id="contactForm">
+      <input type="text" placeholder="Your name" required>
+      <input type="email" placeholder="Your email" required>
+      <textarea rows="5" placeholder="Tell me about your project..."></textarea>
+      <button type="submit">Send message</button>
+    </form>
+  </section>
+  <footer>
+    <p>© 2025 Jawad Ullah – Zuniq Studio. Built with DeepSeek & real hustle.</p>
+  </footer>
+  <script>
+    const words = [
+      "Handling customer inquiries while you sleep",
+      "Building smart chatbots for real businesses",
+      "Automating lead capture, zero manual work",
+      "Saving business owners hours every day",
+      "From Peshawar, for the world"
+    ];
+    let wordIndex = 0, charIndex = 0, isDeleting = false;
+    const tw = document.getElementById('typewriter');
+    function type() {
+      const cur = words[wordIndex];
+      tw.textContent = isDeleting ? cur.substring(0, charIndex-1) : cur.substring(0, charIndex+1);
+      charIndex += isDeleting ? -1 : 1;
+      if (!isDeleting && charIndex === cur.length) { isDeleting = true; setTimeout(type, 1500); return; }
+      if (isDeleting && charIndex === 0) { isDeleting = false; wordIndex = (wordIndex+1)%words.length; setTimeout(type, 500); return; }
+      setTimeout(type, isDeleting ? 40 : 80);
+    }
+    type();
+    document.querySelectorAll('.fade-in').forEach(el => {
+      new IntersectionObserver((e,o) => { if(e[0].isIntersecting) { e[0].target.classList.add('visible'); o.unobserve(e[0].target); } }, {threshold:0.15}).observe(el);
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => { e.preventDefault(); document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'}); });
+    });
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault(); alert('Thanks! For now, email me at zuniq.studio@gmail.com');
+    });
+  </script>
+</body>
+</html>
